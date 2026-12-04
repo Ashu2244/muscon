@@ -337,21 +337,24 @@
         <div class="wrap">
           <div class="section__head reveal">
             <div>
-              <p class="eyebrow">Exhibit A</p>
-              <h2>Texts we <em>hope</em> happen.</h2>
+              <p class="eyebrow">The day</p>
+              <h2>One day. <em>Four trails.</em></h2>
             </div>
           </div>
-          <div class="chats">${data.chats
-            .map(
-              (c) => `<article class="phone reveal">
-                <header><span>Muscon</span><span>${esc(c.time)}</span></header>
-                ${c.lines
-                  .map((line) => `<div class="bubble${line.me ? " me" : ""}">${esc(line.text)}</div>`)
-                  .join("")}
-              </article>`
-            )
-            .join("")}</div>
-          <p class="muted" style="margin-top:12px">Written in-house. Your real ones can replace them.</p>
+          <ol class="day">${data.day
+            .map((slot) => {
+              const p = findProduct(slot.slug);
+              return `<li class="reveal" style="--liquid:${esc(p.color)}">
+                <time>${esc(slot.time)}</time>
+                <a href="#/scent/${esc(p.slug)}">
+                  <span class="day__bar"></span>
+                  <h3>${esc(p.name)}</h3>
+                  <p>${esc(slot.line)}</p>
+                </a>
+                <span class="badge">Coming soon</span>
+              </li>`;
+            })
+            .join("")}</ol>
         </div>
       </section>
       <section class="section" style="padding-top:20px">

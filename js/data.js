@@ -254,24 +254,11 @@ window.MUSCON = {
     { n: "04", t: "No celebrity tax", d: "You are paying for the scent and the bottle. Not for someone else's face on the box." },
   ],
 
-  chats: [
-    {
-      time: "11:48 pm",
-      lines: [
-        { me: false, text: "bhai. what is that." },
-        { me: true, text: "main character." },
-        { me: false, text: "say it normally." },
-        { me: true, text: "no." },
-      ],
-    },
-    {
-      time: "9:12 am",
-      lines: [
-        { me: false, text: "soft launch in a lecture is dangerous. people keep leaning in to ask doubts." },
-        { me: true, text: "that's not a doubt." },
-        { me: false, text: "i acted surprised anyway." },
-      ],
-    },
+  day: [
+    { time: "09:12", slug: "soft-launch", line: "Before the day decides what it is." },
+    { time: "16:40", slug: "heat-check", line: "The afternoon that feels like a dare." },
+    { time: "21:08", slug: "main-character", line: "The night has a name. Wear it." },
+    { time: "01:14", slug: "ghost-mode", line: "You left. The room didn't." },
   ],
 
   faq: [
