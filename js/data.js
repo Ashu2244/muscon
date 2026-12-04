@@ -1,10 +1,11 @@
-/* Muscon — edit this file to change the brand, prices, scents, and copy. */
+/* Muscone — edit this file to change the brand, prices, scents, and copy. */
 window.MUSCON = {
   brand: {
-    name: "MUSCON",
+    name: "MUSCONE",
     tagline: "Smell like you meant it.",
     city: "Mumbai",
-    email: "hello@muscon.in",
+    email: "support@muscone.in",
+    phone: "+91 84474 73377",
     instagram: "",
     freeShip: 2499,
     shipFee: 99,
@@ -284,7 +285,7 @@ window.MUSCON = {
     },
     {
       q: "Where is the ingredient list?",
-      a: "Full INCI goes on the bottle and the box. This site won't invent a formula. No animal musk, no animal testing. Muscon is named after muscone, the molecule — we borrowed the idea, not the animal.",
+      a: "Full INCI goes on the bottle and the box. This site won't invent a formula. No animal musk, no animal testing. Muscone is named after the molecule muscone — we borrowed the idea, not the animal.",
     },
   ],
 

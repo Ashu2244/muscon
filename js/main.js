@@ -62,14 +62,8 @@
 
   function bottle(p, size) {
     const cls = size ? ` bottle--${size}` : "";
-    return `<div class="bottle${cls}" style="--liquid:${esc(p.color)};--ink:${esc(p.ink)}" aria-hidden="true">
-      <div class="bottle__cap"></div>
-      <div class="bottle__neck"></div>
-      <div class="bottle__body">
-        <div class="bottle__liquid"></div>
-        <div class="bottle__shine"></div>
-        <div class="bottle__label"><span>MUSCON</span><strong>${esc(p.code)}</strong><em>EDP</em></div>
-      </div>
+    return `<div class="bottle bottle--photo${cls}">
+      <img src="images/${esc(p.slug)}.jpg" alt="${esc(p.name)} eau de parfum bottle" draggable="false" />
     </div>`;
   }
 
@@ -217,6 +211,19 @@
     return list;
   }
 
+  function cineWords(text, start) {
+    let i = start || 0;
+    return text
+      .split(" ")
+      .map(
+        (word) =>
+          `<span class="cw" aria-hidden="true">${[...word]
+            .map((ch) => `<span class="cc" style="--i:${i++}">${esc(ch)}</span>`)
+            .join("")}</span>`
+      )
+      .join(" ");
+  }
+
   function ticker() {
     const names = products
       .filter((p) => p.mood !== "Kit")
@@ -236,10 +243,10 @@
       html: `<section class="hero">
         <div class="hero__grid">
           <div>
-            <p class="eyebrow">Parfum house · Unisex · Drop 01</p>
-            <h1>smell like you <em>meant</em> it.</h1>
-            <p class="lede">Six signatures. One house. The bottles are real in our heads and coming soon everywhere else — prices, checkout, and shipping stay locked until the drop.</p>
-            <div class="row hero__actions">
+            <p class="eyebrow cine-fade" style="--d:.2s">Parfum house · Unisex · Drop 01</p>
+            <h1 class="cine" aria-label="smell like you meant it.">${cineWords("smell like you")} <em>${cineWords("meant", 12)}</em> ${cineWords("it.", 17)}</h1>
+            <p class="lede cine-fade" style="--d:1.5s">Six signatures. One house. The bottles are real in our heads and coming soon everywhere else — prices, checkout, and shipping stay locked until the drop.</p>
+            <div class="row hero__actions cine-fade" style="--d:1.8s">
               <button class="btn" type="button" data-open-soon>Get on the list</button>
               <a class="btn btn--ghost" href="#/shop">Preview the scents</a>
             </div>
@@ -250,12 +257,22 @@
             </div>
             <p class="stamp" aria-hidden="true"><b>Coming</b><span>soon</span></p>
           </div>
-          <div class="stage" data-tilt>
-            <div class="blob"></div>
-            <span class="chip c1">Saffron</span>
-            <span class="chip c2">Orange blossom</span>
-            <span class="chip c3">Vanilla amber</span>
-            <div class="bottle-float"><div class="tilt">${bottle(hero, "lg")}</div></div>
+          <div class="stage3d" style="--liquid:${esc(hero.color)}">
+            <div id="hero3d" class="stage3d__canvas" data-scent="${esc(hero.slug)}">
+              <div class="stage3d__fallback">${bottle(hero, "lg")}</div>
+            </div>
+            <p class="stage3d__hint">Drag to turn it. Tap it to spray.</p>
+            <div class="stage3d__bar">
+              <div class="scent-dots" role="group" aria-label="Pick a scent">${products
+                .filter((p) => p.mood !== "Kit")
+                .map(
+                  (p) =>
+                    `<button type="button" class="scent-dot${p.slug === hero.slug ? " is-on" : ""}" data-scent3d="${esc(p.slug)}" style="--liquid:${esc(p.color)}" aria-label="${esc(p.name)}" title="${esc(p.name)}"></button>`
+                )
+                .join("")}</div>
+              <button type="button" class="spray-btn" data-spray><span>Try me</span><i aria-hidden="true"></i></button>
+            </div>
+            <p class="stage3d__name" id="hero3d-name">${esc(hero.name)}</p>
           </div>
         </div>
       </section>
@@ -551,7 +568,7 @@
         <h1 class="manifesto">Named after a molecule. Built for a <em>person</em>.</h1>
         <div class="split prose">
           <div>
-            <p>Muscone is the molecule that makes musk feel like warm skin. Muscon borrows that idea — the closeness — and leaves the animal out of it. No deer musk. No costume royalty. No one else's face on the box.</p>
+            <p>Muscone is the molecule that makes musk feel like warm skin. The house takes its name — and that closeness — and leaves the animal out of it. No deer musk. No costume royalty. No one else's face on the box.</p>
             <p>This is a first drop: six unisex eaux de parfum, a 10 ml sampler, and a layering duo. The names sound like captions because the scents are meant to feel like moods, not monuments.</p>
             <p>You still can't smell a screen, and you can't buy one here yet. Drop 01 — the six eaux de parfum, the sampler, the duo — is coming soon.</p>
           </div>
@@ -728,7 +745,7 @@
       .map((l) => `${findProduct(l.slug).name} · ${l.size} × ${l.qty} · ${money(l.price * l.qty)}`)
       .join("\n");
     return [
-      `Muscon order ${order.id}`,
+      `Muscone order ${order.id}`,
       lines,
       `Shipping: ${order.totals.ship ? money(order.totals.ship) : "Free"}`,
       `Total: ${money(order.totals.total)}`,
@@ -798,7 +815,7 @@
     return plainPage(
       "Terms",
       "The fine print",
-      `<p>Muscon is a new parfum house. Product names, prices, and policies on this site can change while the first drop is being finished. The price you confirm on WhatsApp is the price that counts.</p>
+      `<p>Muscone is a new parfum house. Product names, prices, and policies on this site can change while the first drop is being finished. The price you confirm on WhatsApp is the price that counts.</p>
        <p>A checkout request is an offer to buy, not a completed payment. We can refuse an order we can't ship. You can cancel before it leaves.</p>
        <p>Fragrance is personal. Scent descriptions are a guide to mood and notes, not a promise that it will smell identical on every skin.</p>`
     );
@@ -919,7 +936,7 @@
     const parts = parse();
     const page = renderRoute(parts);
     document.body.classList.toggle("is-light", !!page.light);
-    document.title = page.title + " — MUSCON";
+    document.title = page.title + " — MUSCONE";
     view.innerHTML = page.html;
     view.classList.remove("is-enter");
     void view.offsetWidth;
@@ -929,6 +946,7 @@
     observe();
     bindTilt();
     bindSuccess();
+    window.dispatchEvent(new CustomEvent("muscone:route", { detail: { parts } }));
   }
 
   function recommend(picks) {
@@ -1264,7 +1282,10 @@
       updateBagCount(false);
       route();
     } finally {
-      setTimeout(() => document.getElementById("loader")?.classList.add("is-done"), 900);
+      setTimeout(() => {
+        document.getElementById("loader")?.classList.add("is-done");
+        document.body.classList.add("is-ready");
+      }, 900);
     }
   }
 
