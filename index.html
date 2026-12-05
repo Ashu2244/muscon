@@ -2,127 +2,166 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>MUSCONE — Smell like you meant it.</title>
-  <meta name="description" content="Muscone is a new unisex parfum house. Drop 01 is coming soon. Six signatures. Get notified." />
-  <meta name="theme-color" content="#09090b" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Official Store - Muscone Parfum House</title>
+  <meta name="description" content="Muscone is a new unisex parfum house from Mumbai. Drop 01 is coming soon. Six signatures. Get notified." />
+  <meta name="theme-color" content="#000000" />
   <meta property="og:title" content="MUSCONE — Smell like you meant it." />
-  <meta property="og:description" content="A new unisex parfum house. Six signatures. No celebrity tax." />
+  <meta property="og:description" content="A new unisex parfum house. Six signatures. Drop 01 coming soon." />
   <meta property="og:type" content="website" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect fill='%2309090b' width='32' height='32' rx='8'/%3E%3Cpath fill='%23dff56a' d='M16 4c4 5.2 7 8.2 7 13.2a7 7 0 1 1-14 0C9 12.2 12 9.2 16 4z'/%3E%3C/svg%3E" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='16' fill='%23fff' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Outfit:wght@300;400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@200;300;400;500;600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/main.css" />
-  <style>html{box-sizing:border-box}*,*::before,*::after{box-sizing:inherit}body{margin:0;background:#09090b;color:#f4efe8}</style>
 </head>
 <body>
   <div id="loader" role="status" aria-label="Loading Muscone">
-    <div class="loader__in">
-      <p class="loader__mark">MUSCONE<span></span></p>
-      <p class="loader__sub">drop 01 · coming soon</p>
-      <div class="loader__bar"><i></i></div>
-    </div>
+    <p class="loader__mark">MUSCONE</p>
   </div>
 
   <a class="skip" href="#view">Skip to content</a>
 
-  <header class="nav" id="nav">
-    <a class="logo" href="#/">MUSCONE<span></span></a>
-    <nav class="nav__links" id="menu" aria-label="Primary">
-      <a href="#/shop" data-nav="shop">Scents</a>
-      <a href="#/story" data-nav="story">House</a>
-      <a href="#/journal" data-nav="journal">Journal</a>
-      <button type="button" class="linkish" data-open-quiz>Find your scent</button>
-    </nav>
-    <div class="nav__right">
-      <button type="button" class="bag" data-open-soon>
-        Notify <b>Soon</b>
+  <div class="ann" role="region" aria-label="Announcement bar">
+    <div class="ann__track">
+      <p class="ann__msg is-on">DROP 01 <span>|</span> COMING SOON</p>
+      <p class="ann__msg">JOIN THE LIST <span>|</span> BE THE FIRST TO SPRAY</p>
+      <p class="ann__msg">FOUR SIGNATURES <span>|</span> ONE BOTTLE</p>
+    </div>
+  </div>
+
+  <header class="head" id="head">
+    <div class="head__left">
+      <button type="button" class="ico" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="drawer">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" /></svg>
       </button>
-      <button type="button" class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
-        <span></span><span></span>
+      <nav class="head__nav" aria-label="Primary">
+        <a href="#/shop" data-nav="shop">Fragrances</a>
+        <a href="#/story" data-nav="story">Know Muscone</a>
+        <a href="#/journal" data-nav="journal">Journal</a>
+      </nav>
+    </div>
+    <a class="logo" href="#/" aria-label="Muscone home">MUSCONE</a>
+    <div class="head__right">
+      <button type="button" class="pill" data-open-soon>Notify Me</button>
+      <button type="button" class="ico" id="search-btn" aria-label="Search" aria-expanded="false" aria-controls="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m15.5 15.5 5 5" /></svg>
       </button>
+      <a class="ico" href="#/cart" aria-label="Cart">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h3l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2h8.7a1.5 1.5 0 0 0 1.5-1.1L21 7H6" /><circle cx="9.5" cy="20" r="1.3" /><circle cx="17.5" cy="20" r="1.3" /></svg>
+      </a>
+    </div>
+    <div class="search" id="search" hidden>
+      <label class="search__field">
+        <span class="sr">Search</span>
+        <input id="search-input" type="search" placeholder="Search" autocomplete="off" />
+        <button type="button" class="ico" id="search-close" aria-label="Close">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+        </button>
+      </label>
+      <div class="search__results" id="search-results"></div>
     </div>
   </header>
+
+  <aside class="drawer" id="drawer" aria-label="Menu" hidden>
+    <div class="drawer__panel">
+      <div class="drawer__top">
+        <span class="logo logo--sm">MUSCONE</span>
+        <button type="button" class="ico" id="drawer-close" aria-label="Close menu">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+        </button>
+      </div>
+      <nav class="drawer__nav" id="drawer-nav"></nav>
+      <div class="drawer__foot">
+        <a href="mailto:support@muscone.in">support@muscone.in</a>
+        <a href="tel:+918447473377">+91 84474 73377</a>
+      </div>
+    </div>
+    <button type="button" class="drawer__scrim" id="drawer-scrim" aria-label="Close menu" tabindex="-1"></button>
+  </aside>
 
   <main id="view" tabindex="-1"></main>
 
   <footer class="foot">
-    <div class="wrap foot__grid">
-      <div>
-        <p class="logo">MUSCONE<span></span></p>
-        <p class="foot__tag">Smell like you meant it. Drop 01 is coming soon. Nothing is for sale yet.</p>
-      </div>
-      <div>
-        <p class="eyebrow">Scents</p>
-        <div class="foot__links" id="foot-scents"></div>
-      </div>
-      <div>
-        <p class="eyebrow">House</p>
-        <div class="foot__links" id="foot-journal"></div>
-        <div class="foot__links">
-          <a href="#/story">Our story</a>
-          <a href="#/shipping">Shipping & returns</a>
-          <a href="#/privacy">Privacy</a>
-          <a href="#/terms">Terms</a>
-        </div>
-      </div>
-      <div>
-        <p class="eyebrow">Contact</p>
-        <div class="foot__links">
-          <a href="mailto:support@muscone.in">support@muscone.in</a>
-          <a href="tel:+918447473377">+91 84474 73377</a>
-          <span>Mumbai · India</span>
-          <button type="button" class="linkish" data-open-quiz>Find your scent</button>
-        </div>
-      </div>
+    <h2 class="foot__big">SMELL LIKE YOU MEANT IT.</h2>
+    <form class="foot__mail" id="foot-mail" novalidate>
+      <label for="foot-email" class="sr">Enter email</label>
+      <input id="foot-email" name="email" type="email" placeholder="ENTER EMAIL" autocomplete="email" required />
+      <button type="submit" aria-label="Subscribe">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" /></svg>
+      </button>
+    </form>
+    <div class="foot__cols">
+      <details class="foot__col" data-foot>
+        <summary><h2>Fragrances</h2><i aria-hidden="true"></i></summary>
+        <ul id="foot-scents"></ul>
+      </details>
+      <details class="foot__col" data-foot>
+        <summary><h2>Company</h2><i aria-hidden="true"></i></summary>
+        <ul>
+          <li><a href="#/story">Know Muscone</a></li>
+          <li><a href="#/journal">Journal</a></li>
+          <li><button type="button" class="linkish" data-open-quiz>Find your scent</button></li>
+        </ul>
+      </details>
+      <details class="foot__col" data-foot>
+        <summary><h2>Policy</h2><i aria-hidden="true"></i></summary>
+        <ul>
+          <li><a href="#/privacy">Privacy Policy</a></li>
+          <li><a href="#/terms">Terms &amp; Conditions</a></li>
+          <li><a href="#/shipping">Orders &amp; Shipping</a></li>
+          <li><a href="#/cancellation">Cancellation Policy</a></li>
+          <li><a href="#/refund">Refund Policy</a></li>
+        </ul>
+      </details>
+      <details class="foot__col" data-foot>
+        <summary><h2>Contact Us</h2><i aria-hidden="true"></i></summary>
+        <ul>
+          <li><a href="mailto:support@muscone.in">support@muscone.in</a></li>
+          <li><a href="tel:+918447473377">+91 84474 73377</a></li>
+          <li><span>Mumbai · India</span></li>
+        </ul>
+      </details>
     </div>
-    <div class="wrap foot__bar">
-      <span>© 2026 Muscone</span>
-      <span>Shop, checkout, journal, and shipping — coming soon.</span>
-    </div>
+    <ul class="foot__social">
+      <li><button type="button" data-open-soon data-scent="Instagram">Instagram</button></li>
+      <li><button type="button" data-open-soon data-scent="YouTube">YouTube</button></li>
+      <li><button type="button" data-open-soon data-scent="Facebook">Facebook</button></li>
+      <li><button type="button" data-open-soon data-scent="X">X</button></li>
+    </ul>
+    <p class="foot__copy">© 2026, ALL RIGHTS RESERVED BY MUSCONE</p>
   </footer>
 
-  <div class="dock">
-    <span>Drop 01 is locked.</span>
-    <button type="button" class="btn" data-open-soon>Get notified</button>
-  </div>
-
   <dialog id="soon" aria-label="Coming soon">
-    <div class="quiz__top">
-      <p class="eyebrow">Drop 01</p>
-      <button type="button" class="iconx" data-close-soon aria-label="Close">×</button>
-    </div>
-    <div id="soon-body">
-      <h2>Coming <em>soon</em>.</h2>
-      <p id="soon-copy">The bottles, the prices, the checkout — all of it opens together. Leave a way to reach you.</p>
-      <form id="soon-form">
-        <label class="field"><span>Phone or email</span><input name="contact" required placeholder="98xxxxxxxx or you@email.com" autocomplete="email" /></label>
-        <button class="btn" type="submit">Put me on the list</button>
-        <p class="fine" id="soon-note">Saved on this device until the list is live.</p>
-      </form>
-    </div>
+    <button type="button" class="dlg__x" data-close-soon aria-label="Close">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+    </button>
+    <p class="eyebrow">Drop 01</p>
+    <h2>Coming soon.</h2>
+    <p id="soon-copy">The bottles, the prices, the checkout — all of it opens together. Leave a way to reach you.</p>
+    <form id="soon-form">
+      <label class="field"><span class="sr">Phone or email</span><input name="contact" required placeholder="PHONE OR EMAIL" autocomplete="email" /></label>
+      <button class="btn btn--block" type="submit">Notify Me</button>
+      <p class="fine" id="soon-note">Saved on this device until the list is live.</p>
+    </form>
   </dialog>
 
   <dialog id="quiz" aria-label="Find your scent">
-    <div class="quiz__top">
-      <p class="eyebrow">Three questions</p>
-      <button type="button" class="iconx" data-close-quiz aria-label="Close">×</button>
-    </div>
+    <button type="button" class="dlg__x" data-close-quiz aria-label="Close">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+    </button>
     <div id="quiz-body"></div>
   </dialog>
 
   <div id="toast" role="status" aria-live="polite"></div>
-  <div class="cursor" aria-hidden="true"></div>
-  <div class="grain" aria-hidden="true"></div>
 
   <noscript>
     <style>#loader{display:none}</style>
-    <p class="noscript">Muscone needs JavaScript to open the shop.</p>
+    <p class="noscript">Muscone needs JavaScript to open the store.</p>
   </noscript>
 
   <script src="js/data.js"></script>
   <script src="js/main.js"></script>
-  <script src="js/hero3d.js"></script>
+  <script src="js/spray.js"></script>
 </body>
 </html>
