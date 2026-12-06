@@ -172,6 +172,7 @@
         <p class="intro-line reveal">${esc(byline())}</p>
         <h2 class="reveal">Smell like you meant it.</h2>
         <p class="arrived__sub reveal">Four signatures. One bottle. Colour is the mood.</p>
+        <p class="slogan reveal">You're paying for the scent. Not a celebrity face.</p>
         <div class="arrived__grid">${arrived.map((p) => card(p, p.slug === "main-character" || p.slug === "soft-launch")).join("")}</div>
       </section>
 

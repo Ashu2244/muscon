@@ -158,7 +158,7 @@ window.MUSCON = {
     { n: "01", t: "Unisex on purpose", d: "Not a pink bottle and a black bottle. One juice, and your skin finishes the sentence." },
     { n: "02", t: "Parfum, not a mist", d: "Eau de parfum strength, so it can live through heat, AC, and the ride in between." },
     { n: "03", t: "One bottle. Four moods.", d: "Same house bottle, same gold crest — the colour in the glass is the only costume change." },
-    { n: "04", t: "No celebrity tax", d: "You are paying for the scent and the bottle. Not for someone else's face on the box." },
+    { n: "04", t: "No celebrity tax", d: "You're paying for the scent. Not a celebrity face." },
   ],
 
   day: [
