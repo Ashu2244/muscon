@@ -2,10 +2,12 @@
 window.MUSCON = {
   brand: {
     name: "MUSCONE",
+    company: "Fragrance Fusion",
     tagline: "Smell like you meant it.",
-    city: "Mumbai",
+    city: "Panipat",
+    region: "Haryana",
     email: "support@muscone.in",
-    phone: "+91 84474 73377",
+    emailAlt: "muscone.india@gmail.com",
     instagram: "",
     freeShip: 2499,
     shipFee: 99,

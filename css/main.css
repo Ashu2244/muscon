@@ -133,6 +133,15 @@ svg {
   animation: breathe 1.6s ease-in-out infinite;
 }
 
+.loader__sub {
+  margin-top: 10px;
+  color: #a8a8a8;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+}
+
 @keyframes breathe {
   50% {
     opacity: 0.35;
@@ -239,13 +248,28 @@ svg {
 }
 
 .logo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   justify-self: center;
+  gap: 3px;
   font-size: clamp(17px, 2.4vw, 24px);
   font-weight: 500;
-  letter-spacing: 0.34em;
+  line-height: 1;
   text-decoration: none;
   white-space: nowrap;
+}
+
+.logo__name {
+  letter-spacing: 0.34em;
   margin-right: -0.34em;
+}
+
+.logo__by {
+  font-size: 8px;
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  opacity: 0.72;
 }
 
 .logo--sm {
@@ -478,7 +502,7 @@ svg {
 
 .drawer__foot {
   display: grid;
-  gap: 4px;
+  gap: 6px;
   padding-top: 16px;
   font-size: 11px;
   color: #9a9a9a;
@@ -612,59 +636,72 @@ details[open] > summary i::before {
 /* hero */
 .hero {
   position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   height: calc(100svh - 26px - var(--head-h));
-  min-height: 420px;
-  max-height: 920px;
+  min-height: 520px;
+  max-height: 960px;
+  padding-bottom: 72px;
   overflow: hidden;
-  background: var(--black);
+  background: #120c08 url("../images/hero-banner.jpg") center 30% / cover no-repeat;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: -48px;
+  background: inherit;
+  filter: blur(22px) brightness(0.5);
+  transform: scale(1.06);
 }
 
 .hero__img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 35% center;
-  transform: scale(1.12);
-  filter: brightness(0.7);
-  transition: transform 7s var(--ease), filter 2s ease;
-}
-
-.is-ready .hero.is-in .hero__img {
-  transform: scale(1);
-  filter: brightness(1);
+  position: relative;
+  z-index: 1;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
 }
 
 .hero__shade {
   position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, transparent 55%, rgba(0, 0, 0, 0.55));
+  z-index: 1;
+  inset: auto 0 0;
+  height: 28%;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.55));
+  pointer-events: none;
 }
 
 .hero__tag {
   position: absolute;
-  left: clamp(14px, 3vw, 40px);
-  bottom: 30px;
+  z-index: 2;
+  left: clamp(16px, 3vw, 40px);
+  bottom: 28px;
   color: var(--white);
-  font-size: 10px;
-  letter-spacing: 2px;
-  opacity: 0.8;
+  font-size: 11px;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
 }
 
 .hero__cta {
   position: absolute;
+  z-index: 2;
   left: 50%;
-  bottom: 24px;
+  bottom: 22px;
   transform: translateX(-50%);
-  padding: 4px 18px;
+  padding: 8px 22px;
   border: 1px solid var(--white);
-  border-radius: 2px;
+  border-radius: 4px;
   color: var(--white);
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 600;
+  letter-spacing: 0.2px;
   text-decoration: none;
-  transition: background 0.3s, color 0.3s;
+  text-transform: none;
 }
 
 .hero__cta:hover {
@@ -684,6 +721,15 @@ details[open] > summary i::before {
   margin: 14px 0 12px;
   font-size: clamp(26px, 4vw, 44px);
   font-weight: 300;
+}
+
+.intro-line {
+  margin: 0 0 8px;
+  font-size: clamp(10px, 2.8vw, 12px);
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--ink);
 }
 
 .arrived__sub {
@@ -1828,14 +1874,19 @@ dialog p:not(.eyebrow) {
   }
 
   .logo {
-    font-size: clamp(10px, 3.2vw, 14px);
-    letter-spacing: 0.2em;
-    margin-right: -0.2em;
-    justify-self: center;
-    max-width: 46vw;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    font-size: clamp(13px, 3.6vw, 16px);
+    max-width: none;
+    overflow: visible;
+  }
+
+  .logo__name {
+    letter-spacing: 0.22em;
+    margin-right: -0.22em;
+  }
+
+  .logo__by {
+    font-size: 7px;
+    letter-spacing: 0.08em;
   }
 
   .ico {
@@ -1872,28 +1923,26 @@ dialog p:not(.eyebrow) {
 
   .hero {
     height: calc(100svh - var(--head-h) - 32px);
-    min-height: 360px;
-    max-height: 780px;
+    min-height: 420px;
+    max-height: none;
+  }
+
+  .hero {
+    padding-bottom: 78px;
   }
 
   .hero__img {
-    object-position: 42% 35%;
+    max-height: 100%;
   }
 
   .hero__tag {
-    right: 14px;
-    left: auto;
-    bottom: 62px;
-    max-width: 46%;
-    text-align: right;
+    bottom: 78px;
+    max-width: 70%;
     line-height: 1.4;
   }
 
   .hero__cta {
     bottom: max(16px, env(safe-area-inset-bottom, 0px));
-    min-height: 44px;
-    display: inline-flex;
-    align-items: center;
   }
 
   .arrived {

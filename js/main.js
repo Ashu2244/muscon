@@ -28,6 +28,10 @@
 
   document.documentElement.classList.add("js");
 
+  function byline() {
+    return `Muscone by ${brand.company || "Fragrance Fusion"}`;
+  }
+
   function esc(s) {
     return String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
   }
@@ -154,10 +158,10 @@
   function home() {
     const arrived = scents;
     return {
-      title: "Official Store - Muscone Parfum House",
+      title: `Official Store - ${byline()}`,
       raw: true,
       html: `<section class="hero">
-        <img class="hero__img" src="images/hero-banner.jpg" alt="A man sprays Muscone parfum through a beam of warm light" />
+        <img class="hero__img" src="images/hero-banner.jpg" alt="Muscone luxury perfume mist" />
         <div class="hero__shade" aria-hidden="true"></div>
         <p class="hero__tag">DROP 01 · COMING SOON</p>
         <a class="hero__cta" href="#arrived" data-jump="arrived">Discover</a>
@@ -165,6 +169,7 @@
 
       <section class="arrived" id="arrived">
         <p class="eyebrow eyebrow--lines reveal">Drop 01</p>
+        <p class="intro-line reveal">${esc(byline())}</p>
         <h2 class="reveal">Smell like you meant it.</h2>
         <p class="arrived__sub reveal">Four signatures. One bottle. Colour is the mood.</p>
         <div class="arrived__grid">${arrived.map((p) => card(p, p.slug === "main-character" || p.slug === "soft-launch")).join("")}</div>
@@ -271,13 +276,13 @@
       html: `<section class="house house--top">
         <img class="house__img" src="images/house-banner.jpg" alt="Hands at a wooden table beside a Muscone bottle" />
         <div class="house__text">
-          <p class="house__kick">Est. ${brand.year} · ${esc(brand.city)}</p>
+          <p class="house__kick">Est. ${brand.year} · ${esc(brand.city)}${brand.region ? `, ${esc(brand.region)}` : ""}</p>
           <h1>Know Muscone</h1>
         </div>
       </section>
       <section class="prose">
         <h2 class="reveal">Named after a molecule. Built for a person.</h2>
-        <p class="reveal">Muscone is the molecule that makes musk feel like warm skin. The house takes its name — and that closeness — and leaves the animal out of it. No deer musk. No costume royalty. No one else's face on the box.</p>
+        <p class="reveal"><strong>${esc(byline())}</strong> — ${esc(brand.company)} from ${esc(brand.city)}${brand.region ? `, ${esc(brand.region)}` : ""}. Muscone is the molecule that makes musk feel like warm skin. The house takes its name — and that closeness — and leaves the animal out of it. No deer musk. No costume royalty. No one else's face on the box.</p>
         <p class="reveal">Drop 01 is four unisex eaux de parfum in one bottle design — gold crest, smoked glass, only the juice colour changes. The names sound like captions because the scents are meant to feel like moods, not monuments.</p>
         <div class="pillars">${data.principles
           .map((x) => `<article class="reveal"><span>${esc(x.n)}</span><h3>${esc(x.t)}</h3><p>${esc(x.d)}</p></article>`)
@@ -654,10 +659,25 @@
     { passive: true }
   );
 
+  function mountContact() {
+    const drawer = document.getElementById("drawer-contact");
+    const footSlot = document.getElementById("foot-contact-emails");
+    const addrs = [brand.email, brand.emailAlt].filter(Boolean);
+    if (drawer) {
+      drawer.innerHTML = `${addrs.map((addr) => `<a href="mailto:${esc(addr)}">${esc(addr)}</a>`).join("")}<span>Panipat · Haryana</span>`;
+    }
+    if (footSlot) {
+      footSlot.outerHTML = addrs
+        .map((addr) => `<li><a href="mailto:${esc(addr)}">${esc(addr)}</a></li>`)
+        .join("");
+    }
+  }
+
   function boot() {
     document.getElementById("foot-scents").innerHTML = products
       .map((p) => `<li><a href="#/scent/${esc(p.slug)}">${esc(p.name)}</a></li>`)
       .join("");
+    mountContact();
     paintDrawer();
     syncFooter();
     route();
